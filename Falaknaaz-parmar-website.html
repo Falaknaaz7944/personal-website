@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falaknaaz Parmar — Data &amp; Analytics</title>
+<meta name="description" content="Falaknaaz Parmar — Data Analyst / Business Analyst. SQL, Power BI, Python, applied ML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4;
+    --paper-dim:#F0EDE5;
+    --ink:#1A1D1E;
+    --ink-soft:#5B5D5A;
+    --rule:#D9D4C7;
+    --signal:#2452E8;
+    --signal-dim:#E7ECFC;
+    --amber:#B9791F;
+    --amber-dim:#F6ECDA;
+    --serif:'Source Serif 4', Georgia, serif;
+    --mono:'IBM Plex Mono', monospace;
+    --sans:'Inter', -apple-system, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--signal-dim);color:var(--signal);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--signal); outline-offset:3px;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(250,248,244,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:18px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  @media (max-width:640px){.nav-inner{padding:14px 20px;}}
+  .nav-mark{
+    font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:0.02em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .nav-mark .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);
+    box-shadow:0 0 0 0 rgba(36,82,232,0.5); animation:pulse 2.4s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(36,82,232,0.35);}
+    70%{box-shadow:0 0 0 6px rgba(36,82,232,0);}
+    100%{box-shadow:0 0 0 0 rgba(36,82,232,0);}
+  }
+  .nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:12.5px;letter-spacing:0.03em;}
+  .nav-links a{color:var(--ink-soft);transition:color .15s;}
+  .nav-links a:hover{color:var(--signal);}
+  .nav-links{display:none;}
+  @media (min-width:720px){.nav-links{display:flex;}}
+
+  /* ===== HERO ===== */
+  header.hero{
+    padding:148px 0 88px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--signal); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+    opacity:0; animation:rise .7s ease forwards; animation-delay:.05s;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--signal);}
+  h1.title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(40px, 6.4vw, 72px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    max-width:780px;
+    opacity:0; animation:rise .8s ease forwards; animation-delay:.15s;
+  }
+  h1.title em{
+    font-style:italic; color:var(--signal); font-weight:500;
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:560px;
+    font-size:18px;
+    color:var(--ink-soft);
+    line-height:1.6;
+    opacity:0; animation:rise .8s ease forwards; animation-delay:.3s;
+  }
+  .hero-actions{
+    margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;
+    opacity:0; animation:rise .8s ease forwards; animation-delay:.42s;
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.02em;
+    padding:13px 22px; border-radius:3px; border:1px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .18s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--signal); border-color:var(--signal); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--rule);}
+  .btn-ghost:hover{border-color:var(--ink); transform:translateY(-1px);}
+
+  /* ===== WHY HIRE ME — receipt strip ===== */
+  .receipt{
+    border:1px solid var(--rule); border-radius:6px; background:var(--paper-dim);
+    overflow:hidden;
+  }
+  .receipt-line{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:18px 24px; border-bottom:1px dashed var(--rule);
+  }
+  .receipt-line:last-child{border-bottom:none;}
+  .receipt-line .rl-trait{
+    font-family:var(--mono); font-size:12px; color:var(--signal); letter-spacing:0.04em;
+    text-transform:uppercase; white-space:nowrap; width:150px; flex-shrink:0;
+  }
+  .receipt-line .rl-evidence{
+    color:var(--ink); font-size:15.5px; font-weight:500; text-align:right;
+  }
+  .receipt-line .rl-evidence .dim{color:var(--ink-soft); font-weight:400;}
+  @media (max-width:640px){
+    .receipt-line{flex-direction:column; align-items:flex-start; gap:6px;}
+    .receipt-line .rl-evidence{text-align:left;}
+  }
+
+  /* ===== TICKER / KPI STRIP — signature element ===== */
+  .ticker-section{
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:var(--paper-dim);
+    overflow:hidden;
+    position:relative;
+  }
+  .ticker-label{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-soft); padding:10px 32px 0; max-width:1080px; margin:0 auto;
+  }
+  .ticker-track{
+    display:flex; white-space:nowrap;
+    animation:scroll-left 38s linear infinite;
+    padding:14px 0 18px;
+  }
+  .ticker-section:hover .ticker-track{animation-play-state:paused;}
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .ticker-item{
+    font-family:var(--mono); font-size:14px; color:var(--ink);
+    padding:0 36px; display:flex; align-items:baseline; gap:10px;
+    border-right:1px solid var(--rule);
+  }
+  .ticker-item .num{color:var(--signal); font-weight:600; font-size:16px;}
+  .ticker-item .lbl{color:var(--ink-soft); font-size:12.5px;}
+
+  /* ===== SECTION HEADERS ===== */
+  .section{padding:96px 0;}
+  .section-head{margin-bottom:52px;}
+  .section-num{
+    font-family:var(--mono); font-size:12.5px; color:var(--signal); letter-spacing:0.05em;
+    margin-bottom:12px; display:block;
+  }
+  h2.section-title{
+    font-family:var(--serif); font-weight:600; font-size:clamp(28px,4vw,38px);
+    letter-spacing:-0.01em;
+  }
+  .section-desc{
+    margin-top:14px; color:var(--ink-soft); font-size:16px; max-width:560px; line-height:1.6;
+  }
+
+  /* ===== PROJECTS ===== */
+  .project{
+    border:1px solid var(--rule); border-radius:6px; background:var(--paper);
+    padding:36px; margin-bottom:24px;
+    transition:border-color .2s ease, box-shadow .2s ease;
+    position:relative;
+    opacity:0; transform:translateY(18px);
+  }
+  .project.is-visible{opacity:1; transform:translateY(0); transition:opacity .6s ease, transform .6s ease;}
+  .project:hover{border-color:var(--signal); box-shadow:0 4px 24px rgba(36,82,232,0.08);}
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;}
+  .project-name{font-family:var(--serif); font-weight:600; font-size:23px; max-width:480px;}
+  .project-tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.04em; text-transform:uppercase;
+    padding:5px 10px; border-radius:3px; background:var(--signal-dim); color:var(--signal);
+    white-space:nowrap;
+  }
+  .project-tag.amber{background:var(--amber-dim); color:var(--amber);}
+  .project-meta{
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:8px;
+  }
+  .project-finding{
+    margin-top:20px; padding:16px 18px; background:var(--paper-dim); border-left:2px solid var(--signal);
+    border-radius:2px; font-size:14.5px; color:var(--ink);
+  }
+  .project-finding b{color:var(--signal); font-family:var(--mono); font-size:11px; letter-spacing:0.04em;
+    text-transform:uppercase; display:block; margin-bottom:6px; font-weight:600;}
+  .project-stack{
+    margin-top:18px; display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .stack-pill{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+    padding:4px 10px; border:1px solid var(--rule); border-radius:20px;
+  }
+  .project-link{
+    margin-top:20px; display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--mono); font-size:13px; color:var(--ink); font-weight:500;
+    border-bottom:1px solid var(--ink); padding-bottom:2px;
+    transition:color .15s, border-color .15s;
+  }
+  .project-link:hover{color:var(--signal); border-color:var(--signal);}
+  .project-link svg{transition:transform .15s;}
+  .project-link:hover svg{transform:translate(2px,-2px);}
+
+  /* ===== EXPERIENCE ===== */
+  .exp-row{
+    display:grid; grid-template-columns:160px 1fr; gap:28px;
+    padding:28px 0; border-bottom:1px solid var(--rule);
+    opacity:0; transform:translateY(14px);
+  }
+  .exp-row.is-visible{opacity:1; transform:translateY(0); transition:opacity .5s ease, transform .5s ease;}
+  .exp-row:last-child{border-bottom:none;}
+  @media (max-width:640px){.exp-row{grid-template-columns:1fr; gap:6px;}}
+  .exp-date{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); padding-top:3px;}
+  .exp-role{font-family:var(--serif); font-weight:600; font-size:19px; margin-bottom:3px;}
+  .exp-org{font-family:var(--mono); font-size:13px; color:var(--signal); margin-bottom:10px;}
+  .exp-desc{color:var(--ink-soft); font-size:15px; line-height:1.65; max-width:600px;}
+
+  /* ===== SKILLS ===== */
+  .skill-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--rule); border:1px solid var(--rule); border-radius:6px; overflow:hidden;
+  }
+  @media (max-width:640px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-cell{background:var(--paper); padding:28px;}
+  .skill-cell-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:14px;
+  }
+  .skill-list{font-size:15px; color:var(--ink); line-height:1.8;}
+
+  /* ===== CONTACT ===== */
+  .contact-section{
+    background:var(--ink); color:var(--paper);
+    padding:100px 0 80px;
+  }
+  .contact-section .section-num{color:#7C97F2;}
+  .contact-title{
+    font-family:var(--serif); font-weight:600; font-size:clamp(30px,5vw,46px);
+    letter-spacing:-0.01em; max-width:600px; line-height:1.1;
+  }
+  .contact-title em{color:#7C97F2; font-style:italic; font-weight:500;}
+  .contact-sub{margin-top:18px; color:#9A9D99; font-size:16px; max-width:480px;}
+  .contact-links{margin-top:42px; display:flex; flex-direction:column; gap:0; max-width:520px;}
+  .contact-link{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0; border-bottom:1px solid rgba(250,248,244,0.15);
+    font-family:var(--mono); font-size:14px;
+    transition:padding-left .2s ease;
+  }
+  .contact-link:hover{padding-left:8px;}
+  .contact-link .clabel{color:#9A9D99; font-size:11px; letter-spacing:0.06em; text-transform:uppercase;}
+  .contact-link .cval{font-size:16px; margin-top:3px;}
+  .contact-link .arrow{color:#7C97F2; transition:transform .2s;}
+  .contact-link:hover .arrow{transform:translateX(4px);}
+
+  footer{
+    background:var(--ink); color:#6A6D69;
+    font-family:var(--mono); font-size:12px;
+    padding:24px 0 36px; text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span>FALAKNAAZ.PARMAR</div>
+    <div class="nav-links">
+      <a href="#about">Why hire me</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Mumbai · Open to Data &amp; Business Analyst roles</div>
+    <h1 class="title">I turn messy data into decisions someone <em>actually makes.</em></h1>
+    <p class="hero-sub">Computer Engineering grad working across SQL, Power BI, and applied ML — from a 50K-row beauty market dashboard to a logistics recommendation engine optimised for cost, spoilage, and emissions. McKinsey Forward Programme selectee.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">See the work →</a>
+      <a href="mailto:parmarfalak7@gmail.com" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section class="ticker-section">
+  <div class="ticker-label">— Numbers from the work below, not stock art</div>
+  <div class="ticker-track" id="tickerTrack"></div>
+</section>
+
+<section class="section" id="about" style="padding-bottom:72px;">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:32px;">
+      <span class="section-num">01 — WHY HIRE ME</span>
+      <h2 class="section-title">Skip the adjectives. Here's the receipt.</h2>
+    </div>
+    <div class="receipt" data-animate>
+      <div class="receipt-line">
+        <span class="rl-trait">Calm under pressure</span>
+        <span class="rl-evidence">Hosted a college fest for <span class="dim">5,000+ people live.</span> A dashboard bug is not a crowd of 5,000.</span>
+      </div>
+      <div class="receipt-line">
+        <span class="rl-trait">Actually finishes things</span>
+        <span class="rl-evidence">Selected for the <span class="dim">McKinsey Forward Programme.</span> Not a participation trophy, an application process.</span>
+      </div>
+      <div class="receipt-line">
+        <span class="rl-trait">Finds the real problem</span>
+        <span class="rl-evidence">Built a logistics model that optimised <span class="dim">cost, spoilage, and emissions together</span> — because picking one at a time was making the others worse.</span>
+      </div>
+      <div class="receipt-line">
+        <span class="rl-trait">No fluff, on purpose</span>
+        <span class="rl-evidence">This entire site has <span class="dim">zero stock photos and zero "passionate about synergy."</span> You're welcome.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work" style="padding-top:24px;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02 — SELECTED WORK</span>
+      <h2 class="section-title">Projects that found something</h2>
+      <p class="section-desc">Each one starts with a real question, not a tool. The tech stack is just how I got to the answer.</p>
+    </div>
+
+    <div class="project" data-animate>
+      <div class="project-top">
+        <div>
+          <div class="project-name">Beauty Market Intelligence Dashboard</div>
+          <div class="project-meta">Purplle competitive analysis · SQL, Power BI, Python</div>
+        </div>
+        <span class="project-tag">Analytics</span>
+      </div>
+      <div class="project-finding">
+        <b>What I found</b>
+        High-revenue, low-rated SKUs were quietly the biggest retention risk in the category — products selling well today but priced and rated in a way that predicts churn. That's the kind of insight a dashboard full of green KPIs usually hides.
+      </div>
+      <div class="project-stack">
+        <span class="stack-pill">50K+ records</span>
+        <span class="stack-pill">12 categories</span>
+        <span class="stack-pill">CTEs &amp; window functions</span>
+        <span class="stack-pill">RFM segmentation</span>
+        <span class="stack-pill">4-page Power BI dashboard</span>
+      </div>
+      <a class="project-link" href="https://github.com/Falaknaaz7944/purplle-analysis" target="_blank" rel="noopener">
+        View repository
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+
+    <div class="project" data-animate>
+      <div class="project-top">
+        <div>
+          <div class="project-name">Packaging &amp; Transport Recommendation Engine</div>
+          <div class="project-meta">Hertzworkz — AI/ML Internship · Python, ML, Explainability</div>
+        </div>
+        <span class="project-tag amber">Applied ML</span>
+      </div>
+      <div class="project-finding">
+        <b>What I found</b>
+        Cost, spoilage, and emissions usually get optimised separately — which quietly makes each one worse. Built a recommendation engine that suggests packaging and transport choices across 100 commodities and 38 districts, balancing all three at once, with explainability built in so non-technical stakeholders could see <em>why</em> a recommendation was made, not just trust it blind.
+      </div>
+      <div class="project-stack">
+        <span class="stack-pill">100 commodities</span>
+        <span class="stack-pill">38 districts</span>
+        <span class="stack-pill">Explainable ML</span>
+        <span class="stack-pill">Cost / spoilage / emissions tradeoff</span>
+      </div>
+    </div>
+
+    <div class="project" data-animate>
+      <div class="project-top">
+        <div>
+          <div class="project-name">Explainable Deepfake Detection Framework</div>
+          <div class="project-meta">Independent project · TensorFlow, Keras, GradCAM, SHAP</div>
+        </div>
+        <span class="project-tag">Deep Learning</span>
+      </div>
+      <div class="project-finding">
+        <b>What I found</b>
+        A model that flags manipulated media is only useful if someone can trust the flag. Used GradCAM and SHAP to make the model show its reasoning visually — turning a black-box "fake/real" score into something a reviewer could actually validate.
+      </div>
+      <div class="project-stack">
+        <span class="stack-pill">CNNs</span>
+        <span class="stack-pill">GradCAM</span>
+        <span class="stack-pill">SHAP</span>
+        <span class="stack-pill">Model interpretability</span>
+      </div>
+      <a class="project-link" href="https://github.com/Falaknaaz7944/An-eXplainable-Transfer-Learning-Framework-for-Deepfake-Profile-Image-Detection-Using-CNNs" target="_blank" rel="noopener">
+        View repository
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience" style="background:var(--paper-dim); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03 — EXPERIENCE</span>
+      <h2 class="section-title">Where I've worked</h2>
+    </div>
+
+    <div class="exp-row" data-animate>
+      <div class="exp-date">Feb – May 2026</div>
+      <div>
+        <div class="exp-role">AI/ML Intern</div>
+        <div class="exp-org">Hertzworkz · Chennai (Remote)</div>
+        <div class="exp-desc">Built a recommendation engine for a logistics platform spanning 100 commodities and 38 districts, plus stakeholder-facing dashboards that turned the model's output into decisions teams could actually act on.</div>
+      </div>
+    </div>
+
+    <div class="exp-row" data-animate>
+      <div class="exp-date">Dec 2025 – Mar 2026</div>
+      <div>
+        <div class="exp-role">Content Writer</div>
+        <div class="exp-org">Marwadi University · Rajkot</div>
+        <div class="exp-desc">Researched and wrote academic and institutional content, working directly with faculty and administrative teams to turn complex information into something a general audience could follow.</div>
+      </div>
+    </div>
+
+    <div class="exp-row" data-animate>
+      <div class="exp-date">Dec 2025 – Feb 2026</div>
+      <div>
+        <div class="exp-role">Android Trainee</div>
+        <div class="exp-org">Rajkot</div>
+        <div class="exp-desc">Built Android applications in Java/XML, implementing RecyclerView and custom adapters, with a focus on input validation and reducing runtime crashes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04 — TOOLKIT</span>
+      <h2 class="section-title">What I actually use</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-cell">
+        <div class="skill-cell-label">Programming &amp; ML</div>
+        <div class="skill-list">Python · Pandas · NumPy · Scikit-learn<br>TensorFlow / Keras · CNNs · SHAP · GradCAM</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-label">Data &amp; Analytics</div>
+        <div class="skill-list">SQL — joins, CTEs, window functions, subqueries<br>RFM segmentation · A/B testing fundamentals</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-label">Visualization</div>
+        <div class="skill-list">Power BI · Tableau<br>Excel — pivot tables, automation</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-label">Tools</div>
+        <div class="skill-list">Git / GitHub · Figma · MS Office</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <span class="section-num">05 — CONTACT</span>
+    <h2 class="contact-title">Have a role that needs someone who can <em>find the insight</em>, not just the chart?</h2>
+    <p class="contact-sub">Mumbai-based, ready to start immediately. Reach out directly — I respond fast.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:parmarfalak7@gmail.com">
+        <div><div class="clabel">Email</div><div class="cval">parmarfalak7@gmail.com</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-link" href="tel:+919033337330">
+        <div><div class="clabel">Phone</div><div class="cval">+91 90333 37330</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/falak-parmar/" target="_blank" rel="noopener">
+        <div><div class="clabel">LinkedIn</div><div class="cval">in/falak-parmar</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-link" href="https://github.com/Falaknaaz7944" target="_blank" rel="noopener">
+        <div><div class="clabel">GitHub</div><div class="cval">Falaknaaz7944</div></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>Built &amp; maintained by Falaknaaz Parmar · Mumbai · 2026</footer>
+
+<script>
+  // KPI ticker — real figures from the projects above, duplicated for seamless loop
+  const stats = [
+    {num:'50K+', lbl:'records analyzed — Purplle dashboard'},
+    {num:'12', lbl:'product categories segmented'},
+    {num:'100', lbl:'commodities — Hertzworkz routing model'},
+    {num:'38', lbl:'districts covered'},
+    {num:'4-page', lbl:'Power BI dashboard, stakeholder-facing'},
+    {num:'7.2', lbl:'CGPA · B.Tech Computer Engineering'},
+  ];
+  const track = document.getElementById('tickerTrack');
+  function renderTicker(){
+    const html = stats.map(s => `<div class="ticker-item"><span class="num">${s.num}</span><span class="lbl">${s.lbl}</span></div>`).join('');
+    track.innerHTML = html + html; // duplicate for seamless scroll
+  }
+  renderTicker();
+
+  // Scroll-reveal for projects & experience rows
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
